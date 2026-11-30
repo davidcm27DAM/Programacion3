@@ -3,7 +3,7 @@ package ejercicioPunterosAfianzarTeoria;
 public class Abeta {
     public Abeta() {
         Bbeta objeto1 = new Bbeta();
-        System.out.println(objeto1.objeto2.getCapacidad());
+        System.out.println(objeto1.getObjeto2().getCapacidad());
     }
 
     public static void main(String[] args) {
@@ -12,8 +12,10 @@ public class Abeta {
 }
 
 class Bbeta {
-    Cbeta objeto2 = new Cbeta();
+    private Cbeta objeto2 = new Cbeta();
     private int precio = 3;
+
+    public Cbeta getObjeto2() {return objeto2;}
 }
 
 class Cbeta {
