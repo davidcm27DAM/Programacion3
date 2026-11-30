@@ -7,7 +7,7 @@ public class Principal {
     Maquina expendedora1;
 
     public Principal() {
-        expendedora1 = new Maquina("pañuelo", 50);
+        expendedora1 = new Maquina(50);
         run();
     }
 
@@ -25,7 +25,10 @@ public class Principal {
 
                 expendedora1.tragarMoneda();
                 expendedora1.vender();
-                expendedora1.devolverMonedas();
+
+                if (expendedora1.getMonedero() > 0){
+                    expendedora1.devolverMonedas();
+                }
 
                 expendedora1.mostrarEstado();
             } else {

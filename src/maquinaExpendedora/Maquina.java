@@ -4,20 +4,22 @@ import static maquinaExpendedora.Principal.sc;
 
 public class Maquina {
 
-    private final int PRECIO_PRODUCTO = 90;
+    private final int PRECIO_PRODUCTO;
     private String producto;
     private int stock;
     private int monedero;
     private int ganancias;
 
-    public Maquina(String producto, int stock) {
-        setProducto(producto);
+    public Maquina(int stock) {
+        PRECIO_PRODUCTO = 90;
+        setProducto("pañuelo");
         setStock(Math.abs(stock));
         setMonedero(0);
         setGanancias(0);
     }
 
     public Maquina() {
+        PRECIO_PRODUCTO = 90;
         producto = "pañuelos";
         stock = 50;
         monedero = 0;
