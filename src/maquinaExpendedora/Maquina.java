@@ -2,7 +2,7 @@ package maquinaExpendedora;
 
 public class Maquina {
 
-    private final int PRECIO_PRODUCTO = 90;
+    private static final int PRECIO_PRODUCTO = 90;
     private String producto;
     private int stock;
     private int monedero;
@@ -15,7 +15,11 @@ public class Maquina {
         this.ganancias = 0;
     }
 
-    public int getPRECIO_PRODUCTO() {
+    public Maquina(){
+
+    }
+
+    public static int getPRECIO_PRODUCTO() {
         return PRECIO_PRODUCTO;
     }
 
@@ -62,10 +66,5 @@ public class Maquina {
                 '}';
     }
 
-    public void tragarMoneda(int valorMoneda){
-        System.out.println("Introduzca una moneda de 10, 20 o 50 céntimos: ");
-        while (monedero < PRECIO_PRODUCTO){
 
-        }
-    }
 }
