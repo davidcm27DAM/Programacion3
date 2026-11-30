@@ -10,13 +10,12 @@ public class Maquina {
 
     public Maquina(String producto, int stock) {
         this.producto = producto;
-        this.stock = stock;
+        this.stock = Math.abs(stock);
         this.monedero = 0;
         this.ganancias = 0;
     }
 
     public Maquina(){
-
     }
 
     public static int getPRECIO_PRODUCTO() {
@@ -64,6 +63,15 @@ public class Maquina {
                 ", monedero=" + monedero +
                 ", ganancias=" + ganancias +
                 '}';
+    }
+
+    public void mostrarEstado() {
+        System.out.println("------ Estado de la máquina ------");
+        System.out.println("Producto:    " + producto);
+        System.out.println("Precio:      " + PRECIO_PRODUCTO);
+        System.out.println("Existencias: " + stock);
+        System.out.println("Ganancias:   " + ganancias);
+        System.out.println("----------------------------------");
     }
 
 
