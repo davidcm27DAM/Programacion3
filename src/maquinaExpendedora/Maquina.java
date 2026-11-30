@@ -1,5 +1,7 @@
 package maquinaExpendedora;
 
+import static maquinaExpendedora.Principal.sc;
+
 public class Maquina {
 
     private final int PRECIO_PRODUCTO = 90;
@@ -76,6 +78,45 @@ public class Maquina {
         System.out.println("Existencias: " + stock);
         System.out.println("Ganancias:   " + ganancias);
         System.out.println("----------------------------------");
+    }
+
+    public void tragarMoneda() {
+        int moneda = 0;
+        do {
+            System.out.println("Se aceptan monedas de 10, 20 o 50 céntimos: ");
+            System.out.println("Cantidad actual: " + (getMonedero() / 100.0));
+            if (sc.hasNextInt()) {
+                moneda = sc.nextInt();
+                if (moneda == 10 || moneda == 20 || moneda == 50) {
+                    setMonedero(getMonedero() + moneda);
+                } else {
+                    System.out.println("El valor de la moneda introducida no es correcto. ");
+                }
+            } else {
+                System.out.println("Error en el tipo de dato.");
+                sc.next();
+            }
+            System.out.println("Cantidad pendiente: " + (getPRECIO_PRODUCTO() - getMonedero()) / 100.0);
+
+        } while (getMonedero() < getPRECIO_PRODUCTO());
+
+    }
+
+    public void vender() {
+        // Mover precio producto de monedero a ganancias
+        setMonedero(getMonedero() - getPRECIO_PRODUCTO());
+        setGanancias(getGanancias() + getPRECIO_PRODUCTO());
+
+        // Disminución existencias
+        setStock(getStock() - 1);
+        System.out.println("Recoja su " + getProducto());
+    }
+
+    public void devolverMonedas() {
+        // Devolución cambio
+        System.out.println("Recoja su cambio: " + (getMonedero() / 100.0) + "\n _ _ _ _ _ _ _ _ _ _");
+        setMonedero(0);
+
     }
 
 
