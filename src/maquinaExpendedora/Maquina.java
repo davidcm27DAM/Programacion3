@@ -2,23 +2,27 @@ package maquinaExpendedora;
 
 public class Maquina {
 
-    private static final int PRECIO_PRODUCTO = 90;
+    private final int PRECIO_PRODUCTO = 90;
     private String producto;
     private int stock;
     private int monedero;
     private int ganancias;
 
     public Maquina(String producto, int stock) {
-        this.producto = producto;
-        this.stock = Math.abs(stock);
-        this.monedero = 0;
-        this.ganancias = 0;
+        setProducto(producto);
+        setStock(Math.abs(stock));
+        setMonedero(0);
+        setGanancias(0);
     }
 
-    public Maquina(){
+    public Maquina() {
+        producto = "pañuelos";
+        stock = 50;
+        monedero = 0;
+        ganancias = 0;
     }
 
-    public static int getPRECIO_PRODUCTO() {
+    public int getPRECIO_PRODUCTO() {
         return PRECIO_PRODUCTO;
     }
 

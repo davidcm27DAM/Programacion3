@@ -20,7 +20,7 @@ public class Principal {
         boolean operar = true;
         while (operar) {
             if (expendedora1.getStock() > 0) {
-                System.out.println("Introduzca monedas hasta alcanzar " + Maquina.getPRECIO_PRODUCTO() +
+                System.out.println("Introduzca monedas hasta alcanzar " + expendedora1.getPRECIO_PRODUCTO() +
                         " céntimos para comprar " + expendedora1.getProducto());
 
                 tragarMoneda();
@@ -40,7 +40,7 @@ public class Principal {
         int moneda = 0;
         do {
             System.out.println("Se aceptan monedas de 10, 20 o 50 céntimos: ");
-            System.out.println("Cantidad actual: " + ((double) expendedora1.getMonedero()));
+            System.out.println("Cantidad actual: " + (expendedora1.getMonedero() / 100.0));
             if (sc.hasNextInt()) {
                 moneda = sc.nextInt();
                 if (moneda == 10 || moneda == 20 || moneda == 50) {
@@ -52,16 +52,16 @@ public class Principal {
                 System.out.println("Error en el tipo de dato.");
                 sc.next();
             }
-            System.out.println("Cantidad pendiente: " + ((double) (Maquina.getPRECIO_PRODUCTO() - expendedora1.getMonedero())/100));
+            System.out.println("Cantidad pendiente: " + (expendedora1.getPRECIO_PRODUCTO() - expendedora1.getMonedero()) / 100.0);
 
-        } while (expendedora1.getMonedero() < Maquina.getPRECIO_PRODUCTO());
+        } while (expendedora1.getMonedero() < expendedora1.getPRECIO_PRODUCTO());
 
     }
 
     public void vender() {
         // Mover precio producto de monedero a ganancias
-        expendedora1.setMonedero(expendedora1.getMonedero() - Maquina.getPRECIO_PRODUCTO());
-        expendedora1.setGanancias(expendedora1.getGanancias() + Maquina.getPRECIO_PRODUCTO());
+        expendedora1.setMonedero(expendedora1.getMonedero() - expendedora1.getPRECIO_PRODUCTO());
+        expendedora1.setGanancias(expendedora1.getGanancias() + expendedora1.getPRECIO_PRODUCTO());
 
         // Disminución existencias
         expendedora1.setStock(expendedora1.getStock() - 1);
@@ -70,7 +70,7 @@ public class Principal {
 
     public void devolverMonedas() {
         // Devolución cambio
-        System.out.println("Recoja su cambio: " + ( (double) expendedora1.getMonedero()/100) +"\n _ _ _ _ _ _ _ _ _ _");
+        System.out.println("Recoja su cambio: " + (expendedora1.getMonedero() / 100.0) + "\n _ _ _ _ _ _ _ _ _ _");
         expendedora1.setMonedero(0);
 
     }
