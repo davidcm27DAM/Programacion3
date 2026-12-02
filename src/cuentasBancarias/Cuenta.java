@@ -24,6 +24,25 @@ public class Cuenta {
         return contadorCuentas;
     }
 
+    public static int validarCantidad(String mensaje) {
+        int cantidad = 0;
+
+        System.out.println(mensaje);
+        do {
+            if (sc.hasNextInt()) {
+                cantidad = sc.nextInt();
+                if (cantidad < 1) {
+                    System.out.println("El valor ha de ser superior a 0. ");
+                }
+            } else {
+                System.out.println("Error en el tipo de dato. ");
+                sc.next();
+            }
+
+        } while (cantidad < 1);
+        return cantidad;
+    }
+
     public String getNumeroCuenta() {
         return numeroCuenta;
     }
@@ -48,7 +67,6 @@ public class Cuenta {
         this.password = password;
     }
 
-
     public int getSaldo() {
         return saldo;
     }
@@ -59,64 +77,51 @@ public class Cuenta {
 
 
     public void ingresar() {
-        System.out.println("Introduzca la cantidad a ingresar: ");
-        int ingreso = validarCantidad();
+        int ingreso = validarCantidad("Introduzca la cantidad a ingresar: ");
 
         setSaldo(getSaldo() + ingreso);
         System.out.println("Se han ingresado " + ingreso + "€ en su cuenta. ");
     }
 
-    public int validarCantidad() {
-        int cantidad = 0;
-        do {
-            if (sc.hasNextInt()) {
-                cantidad = Math.abs(sc.nextInt());
-            } else {
-                System.out.println("Error en el tipo de dato. ");
-                sc.next();
-            }
-
-        } while (cantidad < 0);
-        return cantidad;
-    }
-
-    public void transferir() {
-
-        System.out.println("Indique el número de cuenta de destino: ");
-        String numeroCuentaDestino = sc.nextLine();
-
-        System.out.println("Introduce la cantidad a transferir: ");
-        int cantidad = validarCantidad();
+    public void transferir(Cuenta cuenta) {
+        int cantidad = validarCantidad("Introduzca la cantidad que quiere transferir: ");
+        if (getSaldo() >= cantidad) {
+            setSaldo(getSaldo() - cantidad);
+            cuenta.setSaldo(cuenta.getSaldo() + cantidad);
+            System.out.println("Cuenta destino: " + cuenta.getNumeroCuenta() + "\n" +
+                    "Cantidad de la transferencia: " + cantidad);
+        } else {
+            System.out.println("El saldo es insuficiente. ");
+        }
 
     }
 
     public void reintegrar() {
-        int cantidad = 0;
+        int cantidad = validarCantidad("Introduzca la cantidad que quiere retirar: ");
 
-        System.out.println("Introduzca la cantidad que quiere retirar");
-        cantidad = validarCantidad();
-        if (cantidad > 0) {
+        if (cantidad > 0 && cantidad <= getSaldo()) {
             setSaldo(getSaldo() - cantidad);
             System.out.println("Recoja sus " + cantidad + "€. ");
+        } else {
+            System.out.println("Saldo insuficiente. ");
         }
 
     }
 
     public void cambiarClave() {
         String claveActual;
-        String clave;
-        String check;
+        String claveNueva;
+        String claveNuevaCheck;
 
         System.out.println("Introduzca su clave actual: ");
         sc.nextLine();
         claveActual = sc.nextLine();
         if (getPassword().equals(claveActual)) {
             System.out.println("Introduzca su nueva clave: ");
-            clave = sc.nextLine();
+            claveNueva = sc.nextLine();
             System.out.println("Introduzca la nueva clave para validarla: ");
-            check = sc.nextLine();
-            if (clave.equals(check)) {
-                setPassword(check);
+            if (claveNueva.equals(sc.nextLine())) {
+                setPassword(claveNueva);
             } else {
                 System.out.println("Error en la validación de la clave. " +
                         "\nOperación cancelada. ");
