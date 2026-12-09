@@ -4,26 +4,23 @@ import java.util.Scanner;
 
 public class Principal {
     public static Scanner sc = new Scanner(System.in);
-    Vehiculo coche1;
-    Vehiculo coche2;
+    Vehiculo coche5;
+    Vehiculo coche7;
 
     public Principal() {
-        coche1 = new Vehiculo("3024JHT", 5, new Motor("Diesiel", 120), false);
-        coche2 = new Vehiculo("2078HTL", 7, new Motor("Gasolina", 90), false);
-
+        coche5 = new Vehiculo("3024JHT", 5, "diesel", 120);
+        coche7 = new Vehiculo("2078HTL", 7, "gasolina", 90);
     }
 
     public static void main(String[] args) {
         Principal interfaz = new Principal();
         interfaz.run();
-
     }
 
     public void run() {
         while (true) {
             visualizarMenu();
-            int opcionValida = elegirOpcion();
-            ejecutarOpcion(opcionValida);
+            ejecutarOpcion(elegirOpcion());
         }
     }
 
@@ -41,7 +38,7 @@ public class Principal {
             if (sc.hasNextInt()) {
                 opcion = sc.nextInt();
                 if (opcion != 1 && opcion != 2) {
-                    System.out.println("La opcion introducida no es válida. ");
+                    System.out.println("La opción introducida no es válida. ");
                 }
             } else {
                 System.out.println("Error en el tipo de dato. ");
@@ -53,45 +50,37 @@ public class Principal {
     }
 
     public void ejecutarOpcion(int opcion) {
-        if (opcion == 1) {
-            Vehiculo alquiler = meterPlazas();
-            if (alquiler == null) {
-                System.out.println("No hay coche disponible para alquilar. ");
-            } else {
-                alquiler.setReservado(true);
-                System.out.println(alquiler);
-                System.out.println("Se ha reservado el vehículo ");
-            }
-        } else {
-            System.out.println("Introduzca la matrícula del coche a devolver: ");
-            String matricula = sc.next();
-            if (matricula.equalsIgnoreCase(coche1.getMatricula()) && coche1.isReservado() == true){
-                coche1.setReservado(false);
-                System.out.println(coche1);
-                System.out.println("Su devolución ha sido tramitada. ");
-            } else if (matricula.equalsIgnoreCase(coche2.getMatricula()) && coche2.isReservado() == true){
-                coche2.setReservado(false);
-                System.out.println(coche2);
-                System.out.println("Su devolución ha sido tramitada. ");
-            } else {
-                System.out.println("La matrícula introducida no se corresponde con ningún coche alquilado. ");
-            }
+        Vehiculo alquilar = null;
+        switch (opcion) {
+            case 1:
+                alquilar = meterPlazas();
+                alquilar.alquilarCoche();
+                break;
+            case 2:
+                alquilar = introducirMatricula();
+                if (alquilar != null){
+                    alquilar.devolverCoche();
+                }
+                break;
+            default:
+                System.out.println("La opción introducida no es válida. ");
         }
+
     }
+
 
     public Vehiculo meterPlazas() {
         System.out.println("Introduzca el número de plazas que desea: ");
         int numPlazas = validarNumPlazas();
-        if (numPlazas == coche1.getNumPlazas()) {
-            return coche1;
-        } else if (numPlazas == coche2.getNumPlazas()) {
-            return coche2;
+        if (numPlazas == coche5.getNumPlazas()) {
+            return coche5;
+        } else if (numPlazas == coche7.getNumPlazas()) {
+            return coche7;
         } else {
             return null;
         }
 
     }
-
 
     public int validarNumPlazas() {
         int opcion = 0;
@@ -110,6 +99,19 @@ public class Principal {
         } while (!continuar);
 
         return opcion;
+    }
+
+    public Vehiculo introducirMatricula(){
+        System.out.println("Introduzca el código de matrícula: ");
+        String matricula= sc.next();
+        if (matricula.equalsIgnoreCase(coche5.getMatricula())){
+            return coche5;
+        } else if (matricula.equalsIgnoreCase(coche7.getMatricula())){
+            return coche7;
+        } else {
+            System.out.println("La matrícula introducida no corresponde con ningún vehículo. ");
+            return null;
+        }
     }
 }
 
