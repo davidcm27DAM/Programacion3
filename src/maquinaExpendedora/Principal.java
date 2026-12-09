@@ -7,6 +7,7 @@ public class Principal {
     Maquina expendedora1;
 
     public Principal() {
+
         expendedora1 = new Maquina(50);
     }
 
