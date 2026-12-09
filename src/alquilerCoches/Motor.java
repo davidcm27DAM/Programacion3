@@ -21,8 +21,8 @@ public class Motor {
     @Override
     public String toString() {
         return "Motor{" +
-                "tipoMotor='" + tipoMotor + '\'' +
-                ", potencia=" + potencia +
+                "tipoMotor='" + getTipoMotor() + '\'' +
+                ", potencia=" + getPotencia() +
                 '}';
     }
 }

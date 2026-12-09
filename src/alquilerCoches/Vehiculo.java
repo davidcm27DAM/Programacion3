@@ -36,10 +36,10 @@ public class Vehiculo {
     @Override
     public String toString() {
         return "Vehiculo{" +
-                "matricula='" + matricula + '\'' +
-                ", numPlazas=" + numPlazas +
-                ", reservado=" + reservado +
-                ", caracteristicasMotor=" + caracteristicasMotor +
+                "matricula='" + getMatricula() + '\'' +
+                ", numPlazas=" + getNumPlazas() +
+                ", reservado=" + isReservado() +
+                ", caracteristicasMotor=" + getCaracteristicasMotor() +
                 '}';
     }
 }

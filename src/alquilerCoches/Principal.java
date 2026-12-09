@@ -20,15 +20,18 @@ public class Principal {
     }
 
     public void run() {
-        visualizarMenu();
-        int opcionValida = elegirOpcion();
-        ejecutarOpcion(opcionValida);
+        while (true) {
+            visualizarMenu();
+            int opcionValida = elegirOpcion();
+            ejecutarOpcion(opcionValida);
+        }
     }
 
     public void visualizarMenu() {
-        System.out.println("Elija una opción: \n" +
-                "1. Alquilar coche \n" +
-                "2. Devolver coche");
+        System.out.println("""
+                Elija una opción:\s
+                1. Alquilar coche\s
+                2. Devolver coche""");
     }
 
     public int elegirOpcion() {
@@ -37,14 +40,14 @@ public class Principal {
         do {
             if (sc.hasNextInt()) {
                 opcion = sc.nextInt();
-                if (opcion != 1 || opcion != 2) {
+                if (opcion != 1 && opcion != 2) {
                     System.out.println("La opcion introducida no es válida. ");
                 }
             } else {
                 System.out.println("Error en el tipo de dato. ");
                 sc.next();
             }
-        } while (opcion != 1 || opcion != 2);
+        } while (opcion != 1 && opcion != 2);
 
         return opcion;
     }
@@ -56,18 +59,19 @@ public class Principal {
                 System.out.println("No hay coche disponible para alquilar. ");
             } else {
                 alquiler.setReservado(true);
-                alquiler.toString();
+                System.out.println(alquiler);
                 System.out.println("Se ha reservado el vehículo ");
             }
         } else {
             System.out.println("Introduzca la matrícula del coche a devolver: ");
-            if (sc.next().equalsIgnoreCase(coche1.getMatricula()) && coche1.isReservado() == true){
+            String matricula = sc.next();
+            if (matricula.equalsIgnoreCase(coche1.getMatricula()) && coche1.isReservado() == true){
                 coche1.setReservado(false);
-                coche1.toString();
+                System.out.println(coche1);
                 System.out.println("Su devolución ha sido tramitada. ");
-            } else if (sc.next().equalsIgnoreCase(coche2.getMatricula()) && coche2.isReservado() == true){
+            } else if (matricula.equalsIgnoreCase(coche2.getMatricula()) && coche2.isReservado() == true){
                 coche2.setReservado(false);
-                coche2.toString();
+                System.out.println(coche2);
                 System.out.println("Su devolución ha sido tramitada. ");
             } else {
                 System.out.println("La matrícula introducida no se corresponde con ningún coche alquilado. ");

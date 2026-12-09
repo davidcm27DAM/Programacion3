@@ -59,7 +59,22 @@ public class Main {
                     cuentaOperador.ingresar();
                     break;
                 case 2:
-                    cuentaOperador.transferir();
+                    Cuenta cuentaDestino;
+                    System.out.println("Elija la cuenta de destino: ");
+                    String numCuentaDestino = sc.next();
+                    if (numCuentaDestino.equalsIgnoreCase(marta.getNumeroCuenta())){
+                        cuentaDestino = marta;
+                    } else if (numCuentaDestino.equalsIgnoreCase(julio.getNumeroCuenta())){
+                        cuentaDestino = julio;
+                    } else {
+                        cuentaDestino = null;
+                        System.out.println("El numero de cuenta introducido no existe. ");
+                    }
+
+                    if (cuentaDestino != null){
+                        cuentaOperador.transferir(cuentaDestino);
+                    }
+
                     break;
                 case 3:
                     cuentaOperador.reintegrar();

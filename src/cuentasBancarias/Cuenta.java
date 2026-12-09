@@ -83,12 +83,12 @@ public class Cuenta {
         System.out.println("Se han ingresado " + ingreso + "€ en su cuenta. ");
     }
 
-    public void transferir(Cuenta cuenta) {
+    public void transferir(Cuenta cuentaDestino) {
         int cantidad = validarCantidad("Introduzca la cantidad que quiere transferir: ");
         if (getSaldo() >= cantidad) {
             setSaldo(getSaldo() - cantidad);
-            cuenta.setSaldo(cuenta.getSaldo() + cantidad);
-            System.out.println("Cuenta destino: " + cuenta.getNumeroCuenta() + "\n" +
+            cuentaDestino.setSaldo(cuentaDestino.getSaldo() + cantidad);
+            System.out.println("Cuenta destino: " + cuentaDestino.getNumeroCuenta() + "\n" +
                     "Cantidad de la transferencia: " + cantidad);
         } else {
             System.out.println("El saldo es insuficiente. ");
