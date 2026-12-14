@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class Arranque {
     public static Scanner sc = new Scanner(System.in);
-
     Cuenta cuenta1;
 
     public Arranque() {
