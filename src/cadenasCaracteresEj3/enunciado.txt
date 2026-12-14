@@ -1,0 +1,10 @@
+3. Realiza las siguientes salidas por pantalla con formato
+a) Visualiza:
+98765
+ 4321
+ 567
+b) Visualiza: Cantidad: 14,2930, para el valor: 14,293
+c) Visualiza: Prenda de vestir: pantalón Talla:40 Precio:34,40 euros, para la
+cadena: pantalón, número: 40 y valor: 34,4
+d) Visualiza: Hola, para la cadena: Hola que tal
+e) Visualiza: Valor: +006,65, para el valor: 6,6543

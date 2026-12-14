@@ -1,0 +1,19 @@
+2. Hacer un programa que me permita introducir 4 palabras por el teclado. Por
+cada palabra debemos visualizar la primera letra, la última y visualizar un
+triángulo con las letras de la palabra, mostrando primero la primera letra, luego
+las dos primeras y así sucesivamente hasta completarla.
+Ejemplo:
+N
+Na
+Nac
+Nach
+Nacho
+Usaremos los siguientes métodos:
+ introducirPalabra: nos permitirá introducir las cuatro palabras por el
+teclado.
+ obtenerPrimera: devuelve la primera letra de la palabra al método
+introducirPalabra para que éste la visualice.
+ obtenerUltima: devuelve la última letra de la palabra al método
+introducirPalabra para que éste la visualice.
+ construirTriangulo: visualiza el triángulo.
+Utilizar una única clase para realizar el ejercicio.

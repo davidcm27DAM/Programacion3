@@ -1,0 +1,15 @@
+1. Hacer un programa que me permita introducir desde el teclado una serie de
+cadenas de caracteres hasta teclear "fin" (no debemos distinguir entre
+mayúsculas y minúsculas), y por cada cadena debemos:
+a) Visualizar por pantalla su longitud. Utilizar un método de tipo return
+denominado, calcularLongitud.
+b) Convertirla en mayúsculas e imprimirla mediante un método denominado
+convertirMayusculas.
+c) Convertirla en minúsculas e imprimirla mediante un método denominado
+convertirMinusculas.
+d) Extraer la subcadena que se encuentra entre las posiciones 1 y 3, e
+imprimirla a través de un método denominado sacarSubcadena.
+e) Introducir un carácter por el teclado y contar cuantas veces se repite en
+la cadena. Utilizar un método denominado contarCaracteres de tipo
+return.
+Utilizar una única clase para realizar el ejercicio.
