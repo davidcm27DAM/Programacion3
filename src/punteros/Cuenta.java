@@ -45,8 +45,8 @@ public class Cuenta {
     @Override
     public String toString() {
         return "Cuenta{" +
-                "saldo=" + saldo +
-                ", datosCuenta=" + datosCuenta + '\'' +
+                "datosCuenta=" + getDatosCuenta() + ' ' +
+                ", saldo=" + getSaldo() +
                 '}';
     }
 }

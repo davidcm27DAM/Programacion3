@@ -31,8 +31,8 @@ public class Datos {
     @Override
     public String toString() {
         return "Datos{" +
-                "dni='" + dni + '\'' +
-                ", nombre='" + nombre + '\'' +
+                "dni='" + getDni() + '\'' +
+                ", nombre='" + getNombre() + '\'' +
                 '}';
     }
 }
