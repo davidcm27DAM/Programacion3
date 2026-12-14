@@ -10,7 +10,7 @@ public class Motor {
         this.potencia = potencia;
     }
 
-    public Motor(){
+    public Motor() {
     }
 
     public String getTipo() {

@@ -1,7 +1,5 @@
 package alquilerCoches;
 
-import static alquilerCoches.Principal.sc;
-
 public class Vehiculo {
     private static int cochesDisponibles = 0;
     private String matricula;
@@ -25,7 +23,7 @@ public class Vehiculo {
         setReservado(false);
     }
 
-    public Vehiculo(){
+    public Vehiculo() {
     }
 
     public static int getCochesDisponibles() {

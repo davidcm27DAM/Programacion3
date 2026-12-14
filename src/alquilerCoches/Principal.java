@@ -58,7 +58,7 @@ public class Principal {
                 break;
             case 2:
                 alquilar = introducirMatricula();
-                if (alquilar != null){
+                if (alquilar != null) {
                     alquilar.devolverCoche();
                 }
                 break;
@@ -101,12 +101,12 @@ public class Principal {
         return opcion;
     }
 
-    public Vehiculo introducirMatricula(){
+    public Vehiculo introducirMatricula() {
         System.out.println("Introduzca el código de matrícula: ");
-        String matricula= sc.next();
-        if (matricula.equalsIgnoreCase(coche5.getMatricula())){
+        String matricula = sc.next();
+        if (matricula.equalsIgnoreCase(coche5.getMatricula())) {
             return coche5;
-        } else if (matricula.equalsIgnoreCase(coche7.getMatricula())){
+        } else if (matricula.equalsIgnoreCase(coche7.getMatricula())) {
             return coche7;
         } else {
             System.out.println("La matrícula introducida no corresponde con ningún vehículo. ");
