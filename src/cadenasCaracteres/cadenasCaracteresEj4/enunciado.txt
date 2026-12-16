@@ -1,6 +1,7 @@
-4. Hacer un programa que permita asignar a una variable la siguiente cadena
-con errores: "Hoal Muuundo". Utilizando la clase StringBuffer se debe modificar
-con los métodos que consideremos adecuados para hacerla legible y que el
-resultado final sea: "¡Hola Mundo!".
-Para resolver el ejercicio utilizaremos un método de tipo return al que
-llamaremos transformarCadena.
+4. Hacer un programa que permita asignar a una variable
+la siguiente cadena con errores: "Hoal Muuundo".
+Utilizando la clase StringBuffer se debe modificar
+con los métodos que consideremos adecuados para
+hacerla legible y que el resultado final sea: "¡Hola Mundo!".
+Para resolver el ejercicio utilizaremos un método de
+tipo return al que llamaremos transformarCadena.
