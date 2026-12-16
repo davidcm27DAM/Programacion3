@@ -1,4 +1,4 @@
-package cadenasCaracteresEj2;
+package cadenasCaracteres.cadenasCaracteresEj2;
 
 import java.util.Scanner;
 

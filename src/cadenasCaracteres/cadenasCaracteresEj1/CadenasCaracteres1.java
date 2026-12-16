@@ -1,9 +1,9 @@
-package cadenasCaracteresEj1;
+package cadenasCaracteres.cadenasCaracteresEj1;
 
 import java.util.Scanner;
 
 public class CadenasCaracteres1 {
-    public static final int MAX_SUBSTRING = 3;
+    public static final int MAX_SUBSTRING = 4;
     public static final int MIN_SUBSTRING = 1;
     public static Scanner sc = new Scanner(System.in);
     String cadena;
@@ -31,9 +31,7 @@ public class CadenasCaracteres1 {
             sacarSubcadena();
 
             //e) todo: método contarCaracteres
-            System.out.println("El carácter aparece en " + cadena + " un total de " +
-                    contarCaracteres(introducirCaracter()) +
-                    " veces.");
+            System.out.println("El carácter aparece en " + cadena + " un total de " + contarCaracteres(introducirCaracter()) + " veces.");
 
             cadena = introducirCadena();
 
@@ -59,7 +57,11 @@ public class CadenasCaracteres1 {
     }
 
     public void sacarSubcadena() {
-        System.out.println("Subcadena: " + cadena.substring(MIN_SUBSTRING, MAX_SUBSTRING));
+        if (cadena.length() < MAX_SUBSTRING) {
+            System.out.println("La cadena es demasiado corta para los valores" + " anotados.");
+        } else {
+            System.out.println("Subcadena: " + cadena.substring(MIN_SUBSTRING, MAX_SUBSTRING));
+        }
     }
 
     public int contarCaracteres(char caracter) {
